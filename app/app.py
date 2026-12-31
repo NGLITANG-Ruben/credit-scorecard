@@ -11,7 +11,11 @@ from flask import Flask, jsonify, render_template, request
 from src.codes import LABELS
 from src.scoring import FEATURES, score_applicant
 
+from extras import extras, save_simulation
+
 app = Flask(__name__)
+
+app.register_blueprint(extras)
 train = pd.read_csv(ROOT / "data" / "processed" / "train.csv")
 
 # Average points per variable: the reference used to explain a result
@@ -52,6 +56,7 @@ def index():
         applicant, errors = validate(request.form)
         if not errors:
             result = score_applicant(applicant)
+            save_simulation(result)
             factors = explain(result)
     return render_template("index.html", features=FEATURES, labels=LABELS,
                            names=NAMES, numeric=NUMERIC, form=request.form,
