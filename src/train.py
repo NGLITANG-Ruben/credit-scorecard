@@ -18,6 +18,7 @@ for name, cols in [("with age", features),
     auc = cross_val_score(LogisticRegression(), train[cols], train["bad"],
                           cv=cv, scoring="roc_auc")
     print(f"CV AUC {name}: {auc.mean():.3f} (+/- {auc.std():.3f})")
+features.remove("age")  # sensitive and adds almost nothing (CV AUC 0.812 vs 0.811)
 
 model = LogisticRegression().fit(train[features], train["bad"])
 
